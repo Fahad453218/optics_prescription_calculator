@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Optics Pro — Prescription Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="light">
+
+  <div class="wrap">
+
+    <header>
+      <div>
+        <h1>Optics Pro — Prescription Calculator</h1>
+        <p class="lead">Live calculator for Distance & Near prescriptions — OD & OS, cylinder, axis, add. Save / print / keep history.</p>
+      </div>
+
+      <div class="top-actions">
+        <button class="theme-toggle" id="themeBtn" title="Toggle theme">Toggle Theme</button>
+        <button class="btn ghost" id="clearAll">Clear All</button>
+      </div>
+    </header>
+
+    <!-- Left: inputs -->
+    <section class="card">
+      <div style="display:flex;gap:12px;align-items:center;justify-content:space-between">
+        <div style="font-weight:700;font-size:0.95rem;color:var(--accent-2)">Patient / Session</div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <input id="patientName" type="text" placeholder="Patient name (optional)" style="width:220px;padding:8px;border-radius:8px">
+          <button class="btn save" id="saveRecordBtn" title="Save result as file">Save file</button>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="form-grid">
+
+        <div class="eye-block">
+          <div class="eye-title">Right Eye (OD)</div>
+          <label>Distance SPH</label>
+          <input id="rSph" type="number" step="0.25" placeholder="-1.75" />
+          <label>Distance CYL</label>
+          <input id="rCyl" type="number" step="0.25" placeholder="-1.00" />
+          <label>Axis (0 - 180)</label>
+          <input id="rAxis" type="number" min="0" max="180" placeholder="90" />
+        </div>
+
+        <div class="eye-block">
+          <div class="eye-title">Left Eye (OS)</div>
+          <label>Distance SPH</label>
+          <input id="lSph" type="number" step="0.25" placeholder="-1.50" />
+          <label>Distance CYL</label>
+          <input id="lCyl" type="number" step="0.25" placeholder="-0.75" />
+          <label>Axis (0 - 180)</label>
+          <input id="lAxis" type="number" min="0" max="180" placeholder="85" />
+        </div>
+
+        <div style="grid-column:1/-1">
+          <div class="eye-title" style="margin-bottom:8px">Reading / Add Power</div>
+          <div style="display:flex;gap:10px;align-items:center">
+            <div style="flex:1">
+              <label>Add (+)</label>
+              <input id="add" type="number" step="0.25" placeholder="2.50" />
+              <div class="small">Tip: Add is positive (example: 2.50). Near SPH = Distance SPH + Add</div>
+            </div>
+
+            <div style="width:180px">
+              <label>Units</label>
+              <select id="unitSelect" style="padding:10px;border-radius:8px">
+                <option value="diopter">Diopter (D)</option>
+                <option value="other">Custom unit</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="controls">
+        <button class="btn" id="calcBtn">Calculate (also auto-updates)</button>
+        <button class="btn ghost" id="printBtn">Print</button>
+        <button class="btn ghost" id="saveHistBtn">Save to History</button>
+        <button class="btn ghost" id="exportHistBtn">Export History</button>
+        <button class="btn warn" id="clearHistoryBtn" title="Clear saved history">Clear History</button>
+      </div>
+
+      <div class="small">Inputs update live — results show on the right. Fields left blank are treated as 0. Use 'Save file' to download a formatted .txt of current prescription.</div>
+    </section>
+
+    <!-- Right: results & history -->
+    <aside class="panel">
+      <div class="card result-box">
+        <div class="result-header">
+          <div class="title">Live Result</div>
+          <div class="meta" id="timeStamp">—</div>
+        </div>
+
+        <div class="results">
+          <div class="pres-line" id="odDistance">Right (Distance): —</div>
+          <div class="pres-line" id="odNear">Right (Near): —</div>
+          <div class="pres-line" id="osDistance">Left (Distance): —</div>
+          <div class="pres-line" id="osNear">Left (Near): —</div>
+          <div class="meta">Formula: Near SPH = Distance SPH + Add</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="title">History (saved sessions)</div>
+        <div class="history" id="history"></div>
+        <div class="meta small">Click a history item to load it into the inputs.</div>
+      </div>
+    </aside>
+
+    <footer>Made with ❤️ — Optics Pro</footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
